@@ -10,6 +10,9 @@
     --logo-background:rgb(63, 63, 63);
     --font-logo:'Times New Roman', Times, serif;
     --logo-text-colour:rgb(0,128,128);
+
+    --table-oliver:rgb(95, 187, 240);
+    --table-beth:rgb(241, 14, 192);
 }
 
 .bodyClass{    
@@ -114,4 +117,14 @@ a:hover{
 hr{
     z-index:auto;
     color: var(--header-wrap);
+}
+
+.table .table-oliver{
+    background-color:var(--table-oliver);
+    color:var(--table-beth);
+}
+
+.table .table-beth{
+    background-color:var(--table-beth);
+    color:var(--table-oliver);
 }

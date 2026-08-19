@@ -1,0 +1,154 @@
+/*
+ * Interval Timer — a browser-based workout interval timer.
+ *
+ * Generated with Claude (Anthropic) in Claude Desktop, at the direction of Oliver Marshall.
+ * Copyright (c) 2026 Oliver Marshall. Released under the MIT Licence — see LICENSE.
+ *
+ * "Claude" and "Anthropic" are trademarks of Anthropic PBC. This project is not
+ * affiliated with or endorsed by Anthropic.
+ */
+
+:root{
+  --bg:#0d1017;
+  --panel:#161b26;
+  --line:#252c3a;
+  --text:#e8ecf4;
+  --muted:#8b97ad;
+  --work:#22c55e;
+  --rest:#3b82f6;
+  --prep:#94a3b8;
+  --warm:#f59e0b;
+  --done:#a78bfa;
+  --accent:var(--work);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  transition:background .5s ease;
+}
+body.phase-work{background:radial-gradient(120% 90% at 50% 0%,#0f2c1b 0%,var(--bg) 65%)}
+body.phase-rest{background:radial-gradient(120% 90% at 50% 0%,#12253f 0%,var(--bg) 65%)}
+body.phase-prep{background:radial-gradient(120% 90% at 50% 0%,#1e2733 0%,var(--bg) 65%)}
+body.phase-warm{background:radial-gradient(120% 90% at 50% 0%,#3a2a0b 0%,var(--bg) 65%)}
+body.phase-done{background:radial-gradient(120% 90% at 50% 0%,#241a3d 0%,var(--bg) 65%)}
+
+.wrap{width:100%;max-width:540px}
+h1{font-size:20px;letter-spacing:.02em;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+
+/* ---------- get ready ---------- */
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.field label{font-weight:500}
+.field .hint{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{
+  width:34px;height:34px;border-radius:9px;border:1px solid var(--line);
+  background:#1d2431;color:var(--text);font-size:18px;line-height:1;cursor:pointer;
+}
+.stepper button:hover{background:#26303f}
+.stepper input{
+  width:68px;height:34px;text-align:center;border-radius:9px;
+  border:1px solid var(--line);background:#0f141d;color:var(--text);
+  font-size:16px;font-variant-numeric:tabular-nums;
+}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input[type=number]{-moz-appearance:textfield}
+
+/* ---------- exercise rows ---------- */
+h2.sec{font-size:12.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px}
+.ex{border:1px solid var(--line);border-radius:12px;background:#131923;padding:12px;margin-bottom:10px;transition:background .25s,border-color .25s}
+.ex.warm{background:#1f1808;border-color:#5c440f}
+.ex.warm .num{background:var(--warm);color:#2a1d02}
+.ex.warm input.name{border-color:#5c440f}
+.sumrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.pill{
+  flex:0 0 auto;border:1px solid var(--line);background:#1d2431;color:var(--muted);
+  border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer;letter-spacing:.03em;
+}
+.pill:hover{color:var(--text);background:#26303f}
+.pill.on{background:var(--warm);border-color:var(--warm);color:#2a1d02;font-weight:600}
+.ex-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.num{
+  flex:0 0 24px;height:24px;border-radius:7px;background:#232c3b;color:var(--muted);
+  font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;
+}
+.ex-head input.name{
+  flex:1;min-width:0;height:36px;padding:0 11px;border-radius:9px;
+  border:1px solid var(--line);background:#0f141d;color:var(--text);font-size:15px;font-weight:500;
+}
+.tools{display:flex;gap:4px}
+.tools button{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
+  background:#1d2431;color:var(--muted);cursor:pointer;font-size:13px;line-height:1;padding:0;
+}
+.tools button:hover{background:#26303f;color:var(--text)}
+.tools button.del:hover{color:#ff7676;background:#2a2027}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mini{display:flex;flex-direction:column;gap:4px}
+.mini label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.mini input{
+  height:36px;padding:0 8px;text-align:center;border-radius:9px;
+  border:1px solid var(--line);background:#0f141d;color:var(--text);
+  font-size:15px;font-variant-numeric:tabular-nums;
+}
+.exsum{color:var(--muted);font-size:12.5px;margin:0;font-variant-numeric:tabular-nums}
+.add{
+  width:100%;padding:11px;border:1px dashed var(--line);border-radius:11px;
+  background:transparent;color:var(--muted);cursor:pointer;font-size:14px;
+}
+.add:hover{color:var(--text);border-color:#3a465c;background:#141a25}
+
+.total{margin:16px 0 0;text-align:center;color:var(--muted);font-size:14px}
+.total b{color:var(--text);font-variant-numeric:tabular-nums}
+
+.btn{
+  width:100%;margin-top:14px;padding:16px;border:0;border-radius:12px;
+  background:var(--work);color:#04150b;font-size:17px;font-weight:650;cursor:pointer;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{background:#1d2431;color:var(--text);border:1px solid var(--line);font-weight:500;font-size:15px;padding:12px}
+
+
+/* ---------- run ---------- */
+#run{text-align:center}
+.phase{
+  font-size:clamp(17px,5.5vw,23px);font-weight:700;color:var(--accent);
+  margin-bottom:2px;line-height:1.25;word-break:break-word;
+}
+.setcount{color:var(--muted);font-size:14px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.ringwrap{position:relative;width:min(76vw,290px);margin:0 auto}
+svg{display:block;width:100%;height:auto;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#1e2532;stroke-width:9}
+.ring-fg{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;transition:stroke .3s ease}
+.time{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(46px,16vw,72px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+.nextup{color:var(--muted);font-size:14px;margin:14px 0 0;min-height:21px}
+.bar{height:5px;border-radius:999px;background:#1e2532;margin:14px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;border-radius:999px;transition:width .3s linear}
+.controls{display:flex;gap:10px;margin-top:16px}
+.controls .btn{margin-top:0}
+body.paused .time{opacity:.45}
+
+/* ---------- credit ---------- */
+.credit{
+  margin:18px 0 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  opacity:.8;
+}
+.credit abbr{text-decoration:none;border-bottom:1px dotted var(--muted);cursor:help}

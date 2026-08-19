@@ -1,0 +1,80 @@
+<!--
+  Interval Timer — a browser-based workout interval timer.
+  
+  Generated with Claude (Anthropic) in Claude Desktop, at the direction of Oliver Marshall.
+  Copyright (c) 2026 Oliver Marshall. Released under the MIT Licence — see LICENSE.
+  
+  "Claude" and "Anthropic" are trademarks of Anthropic PBC. This project is not
+  affiliated with or endorsed by Anthropic.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval Timer</title>
+<meta name="author" content="Oliver Marshall">
+<meta name="generator" content="Claude (Anthropic)">
+<meta name="description" content="A workout interval timer — warm-up, work and rest intervals with audio cues.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ SETUP ============ -->
+  <section id="setup">
+    <h1>Interval Timer</h1>
+    <p class="sub">Build a routine — each exercise gets its own work, rest and repeat count.</p>
+
+    <div class="card">
+      <div class="field">
+        <label>Get ready<span class="hint">Countdown before you start</span></label>
+        <div class="stepper">
+          <button id="prepdown" aria-label="less">−</button>
+          <input id="prep" type="number" min="0" max="600" step="5" value="10">
+          <button id="prepup" aria-label="more">+</button>
+        </div>
+      </div>
+
+      <h2 class="sec">Exercises</h2>
+      <div id="exlist"></div>
+      <button class="add" id="add">+ Add exercise</button>
+
+      <p class="total">Total workout: <b id="total">—</b></p>
+      <button class="btn" id="start">Start workout</button>
+    </div>
+  </section>
+
+  <!-- ============ RUN ============ -->
+  <section id="run" hidden>
+    <div class="phase" id="phase">Get ready</div>
+    <div class="setcount" id="setcount"></div>
+
+    <div class="ringwrap">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="ring-bg" cx="100" cy="100" r="92"></circle>
+        <circle class="ring-fg" id="ring" cx="100" cy="100" r="92"></circle>
+      </svg>
+      <div class="time" id="time">0:10</div>
+    </div>
+
+    <p class="nextup" id="nextup"></p>
+    <div class="bar"><i id="bar"></i></div>
+
+    <div class="controls">
+      <button class="btn ghost" id="back">Finish</button>
+      <button class="btn" id="pause">Pause</button>
+      <button class="btn ghost" id="skip">Skip</button>
+    </div>
+  </section>
+
+  <footer class="credit">
+    &copy; 2026 Oliver Marshall · MIT Licence ·
+    built with <abbr title="Claude is a trademark of Anthropic PBC">Claude</abbr> (Anthropic)
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
