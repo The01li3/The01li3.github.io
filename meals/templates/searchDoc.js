@@ -50,7 +50,7 @@ var varRecipes = [
     }, {
 		"id": "blackBeanAndSeitanStirFry",
 		"title": "Black Bean And Seitan Stir Fry",
-		"ingredients": ["1 x 400g can of black beans","20g dark brown soft sugar","3 garlic cloves (peeled)","2 tbsp soy sauce","1 tsp Chinese five spice","2 tbsp rice vinegar","1 tbsp peanut butter","1 red chill", "~Optional Toppings: Seitan | Red Pepper | Pak Choi | Spring Onions."],
+		"ingredients": ["1 x 400g can of black beans","20g dark brown soft sugar","3 garlic cloves (peeled)","2 tbsp soy sauce","1 tsp Chinese five spice","2 tbsp rice vinegar","1 tbsp lime juice","1 tbsp peanut butter","1 red chill", "~Optional Toppings: Seitan | Red Pepper | Pak Choi | Spring Onions."],
 		"description": "",
 		"mealType": "main",
 		"appliance": "hob",
