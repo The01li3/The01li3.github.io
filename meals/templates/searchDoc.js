@@ -836,24 +836,22 @@ function fnSearch(vSearchParam) {
 	document.getElementById("resultsHeader").innerHTML = 'Results - "' + vSearchParam + '"';
 }
 
+// Returns the ingredients for the recipe page currently open.
+// The recipe id is the page's file name, e.g. /meals/chanaMasala.html -> "chanaMasala".
+// location.pathname is used (not location.href) because it never includes ?query or #hash parts,
+// and the ".html" is only removed if it's actually there, so /meals/chanaMasala also works.
+// The pPageId argument the pages pass in is no longer needed and is ignored.
 function fnFindIngredients(pPageId){
+	const vPageId = location.pathname.split("/").pop().replace(/\.html$/, "");
 
-	var vIngreIndex = lunr(function(){
-		this.field("id")
-		this.field('ingredients')
-	  
-		varRecipes.forEach(function(doc) {
-		  this.add(doc)
-		}, this)
+	const vRecipe = varRecipes.find(function(r) {
+		return r.id === vPageId;
 	});
 
-	arrIngredientsList = vIngreIndex.search(pPageId.slice(0,-5));//Removes .html from filename.
+	if (!vRecipe) {
+		console.error('No recipe in searchDoc.js has the id "' + vPageId + '". Check the id matches the file name.');
+		return [];
+	}
 
-	varResult = arrIngredientsList.map(function(item) {  
-		return varRecipes.find(function(vRecipe) {
-			return item.ref === vRecipe.id;
-		}); 
-	}); 
-
-	return varResult[0].ingredients; 
+	return vRecipe.ingredients;
 }
