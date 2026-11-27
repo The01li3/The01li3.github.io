@@ -50,24 +50,24 @@ var varRecipes = [
     }, {
 		"id": "blackBeanAndSeitanStirFry",
 		"title": "Black Bean And Seitan Stir Fry",
-		"ingredients": ["1 x 400g can of black beans","20g dark brown soft sugar","3 garlic cloves (peeled)","2 tbsp soy sauce","1 tsp Chinese five spice","2 tbsp rice vinegar","1 tbsp lime juice","1 tbsp peanut butter","1 red chill", "~Optional Toppings: Seitan | Red Pepper | Pak Choi | Spring Onions."],
+		"ingredients": ["1 x 400g can of black beans","20g dark brown soft sugar","3 garlic cloves (peeled)","2 tbsp soy sauce","1 tsp Chinese five spice","2 tbsp rice vinegar","1 tbsp lime juice","1 tbsp peanut butter","1 red chilli", "~Optional Toppings: Seitan | Red Pepper | Pak Choi | Spring Onions."],
 		"description": "",
 		"mealType": "main",
 		"appliance": "hob",
 		"diet": "vegetarian, pescatarian",
 		"origin": "Chinese",
-		"utensils": "Frying Pan, Blender, Sauce Pan",
+		"utensils": "Frying Pan, Blender, Saucepan",
 		"source": "https://www.bbcgoodfood.com/recipes/seitan-black-bean-stir-fry"
 	},{
         "id": "bourguignonPie",
         "title": "Bourguignon Pie",
-        "ingredients": ["6 portobello mushrooms (chopped)","300g chestnut mushrooms (1/4'd)","500g mince","500ml red wine","3 large shallots (diced)","3 medium carrots (sliced)","3 garlic cloves (minced)","1 tbsp fresh thyme (minced)","2 bay leaves","2 tbsp tomato paste","250ml vegetable stock","2 tbsp cornflour","1 tbsp soy sauce","1 sheet of puff pasty"],
+        "ingredients": ["6 portobello mushrooms (chopped)","300g chestnut mushrooms (1/4'd)","500g mince","500ml red wine","3 large shallots (diced)","3 medium carrots (sliced)","3 garlic cloves (minced)","1 tbsp fresh thyme (minced)","2 bay leaves","2 tbsp tomato paste","250ml vegetable stock","2 tbsp cornflour","1 tbsp soy sauce","1 sheet of puff pastry"],
         "description": "",
         "mealType": "main",
         "appliance": "hob, oven",
         "diet": "vegetarian, pescatarian",
-        "origin": "France",
-        "utensils": "Cast Iron, Frying Pan, Oven dish",
+        "origin": "French",
+        "utensils": "Cast Iron, Frying Pan, Oven Dish",
         "source": "https://thefirstmess.com/2021/11/17/vegan-mushroom-bourguignon-pot-pie/"
     },{
         "id": "brownies",
@@ -75,7 +75,7 @@ var varRecipes = [
         "ingredients": ["113g butter","50g cocoa powder","1 x 400g can of sweetened condensed milk","120g icing sugar","2 tsp vanilla","2 tsp molasses","1 egg yolk(whole + 1 tsp baking powder for cakey version)","90g (120g for cakey) plain flour","170g chocolate chips or other addition",],
         "description": "",
         "mealType": "snack, dessert",
-        "appliance": "hob, oven, ",
+        "appliance": "hob, oven",
         "diet": "vegetarian, pescatarian",
         "origin": "",
         "utensils": "Oven Dish 20x20, Saucepan",
@@ -163,7 +163,7 @@ var varRecipes = [
 		"ingredients": ["320g ready rolled light puff pastry", "40g reduced fat cheddar cheese", "1 tbsp marmite", "2 tsp boiling water"],
 		"description": "",
 		"mealType": "snack",
-		"appliance": "over",
+		"appliance": "oven",
 		"diet": "vegetarian, pescatarian",
 		"origin": "",
 		"utensils": "",
@@ -221,7 +221,7 @@ var varRecipes = [
         "appliance": "oven, air fry",
         "diet": "",
         "origin": "American",
-        "utensils": "Oven Tray ,Ninja",
+        "utensils": "Oven Tray, Ninja",
         "source": "https://thebakermama.com/recipes/baked-corn-dogs/"
     },{
 		"id": "creamCheeseFrosting",
@@ -242,18 +242,18 @@ var varRecipes = [
 		"mealType": "dessert",
 		"appliance": "hob",
 		"diet": "vegetarian, pescatarian",
-		"origin": "France",
+		"origin": "French",
 		"utensils": "Frying Pan",
 		"source": "BBC"
 	},{
 		"id": "currywurst",
 		"title": "Currywurst",
-		"ingredients": ["18-24 sausages (3-4 per serving)","200g carrots (chopped)","150g onion (diced)","2 x 400g can of tinned tomatoes","4 garlic cloves (minced)", "2 dry stock cubes", "4 tbsp curry powder", "1 tbsp garlic granules", "2 tbsp tomato puree", "1 tbsp garam masala", "tbsp onion granules", "2 tbsp Worcestershire sauce", "400ml water", "~Optional Sides: Chips | Broccoli"],
+		"ingredients": ["18-24 sausages (3-4 per serving)","200g carrots (chopped)","150g onion (diced)","2 x 400g can of tinned tomatoes","4 garlic cloves (minced)", "2 dry stock cubes", "4 tbsp curry powder", "1 tbsp garlic granules", "2 tbsp tomato puree", "1 tbsp garam masala", "1 tbsp onion granules", "2 tbsp Worcestershire sauce", "400ml water", "~Optional Sides: Chips | Broccoli"],
 		"description": "easy",
 		"mealType": "sauce, main",
 		"appliance": "hob, air fry",
 		"diet": "vegetarian, pescatarian",
-		"origin": "Germany",
+		"origin": "German",
 		"utensils": "Saucepan, Frying Pan, Ninja",
 		"source": "https://pinchofnom.com/recipes/currywurst/"
 	},{
@@ -330,7 +330,7 @@ var varRecipes = [
         "mealType": "side, main",
         "appliance": "microwave, air fry",
         "diet": "vegetarian, pescatarian",
-        "origin": "Peru",
+        "origin": "Peruvian",
         "utensils": "",
         "source": "https://the01li3.github.io/"
     }, {
@@ -460,21 +460,21 @@ var varRecipes = [
 		"ingredients": ["250g cabbage (shredded)", "1/2 red onion (thinly sliced)", "1 jalapeno (diced)", "1 carrot (shredded)", "158g pineapple (1/4 inch cubes)", "1/2 lime juice", "1 1/2 tbsp distilled white vinegar", "1/2 tsp salt"],
 		"description": "",
 		"mealType": "side",
-		"appliance": "bowl",
+		"appliance": "",
 		"diet": "vegetarian, pescatarian",
 		"origin": "",
-		"utensils": "",
+		"utensils": "Bowl",
 		"source": "https://frommybowl.com/bbq-tempeh-tacos-pineapple-coleslaw/#tasty-recipes-6125-jump-target"
 	},{
 		"id": "pineappleFriedRice",
 		"title": "Pineapple Fried Rice",
 		"ingredients": ["2 eggs", "2 garlic cloves (crushed)", "4 spring onions (chopped)", "300g~ cooked rice", "100g frozen peas", "1 tsp sesame oil", "1tbsp light soy sauce", "200g~ pineapple (large chunks)","150g bean sprouts"],
-		"description": "easy, one pot,",
+		"description": "easy, one pot",
 		"mealType": "side, main",
 		"appliance": "hob",
 		"diet": "vegetarian, pescatarian",
 		"origin": "",
-		"utensils": "frying pan",
+		"utensils": "Frying Pan",
 		"source": "https://www.bbcgoodfood.com/recipes/pineapple-fried-rice"
 	},{
         "id": "pumpkinAndSpinachLasagne",
@@ -501,7 +501,7 @@ var varRecipes = [
 	},{
 		"id": "risottoBasics",
 		"title": "Risotto Basics",
-		"ingredients": ["175g risotto rice", "1l stock or liquid", "1 onion (diced)", "1 garlic clove (minced)", "30g parmesan", "~Optional Flavours", "Tomato & mascarpone (1 x 400ml can of chopped tomato | -400ml stock | 30g mascarpone)", "Black Garlic (4 black garlic cloves | 30g cold butter)", "Butternut squash and sage(500g butternut squash | bunch of sage | 1/2 glass white white)"],
+		"ingredients": ["175g risotto rice", "1l stock or liquid", "1 onion (diced)", "1 garlic clove (minced)", "30g parmesan", "~Optional Flavours", "Tomato & mascarpone (1 x 400ml can of chopped tomato | -400ml stock | 30g mascarpone)", "Black Garlic (4 black garlic cloves | 30g cold butter)", "Butternut squash and sage(500g butternut squash | bunch of sage | 1/2 glass white wine)"],
 		"description": "easy, one pot",
 		"mealType": "main",
 		"appliance": "hob",
@@ -523,7 +523,7 @@ var varRecipes = [
 	},{
 		"id": "risottoButternutSquashAndSage",
 		"title": "Butternut Squash & Sage Risotto",
-		"ingredients": ["150g risotto rice", "750ml stock or liquid", "1 onion (diced)", "1 garlic clove (minced)", "25g parmesan", "500g butternut squash (bite size chunks)", "bunch of sage", "1/2 glass white white)"],
+		"ingredients": ["150g risotto rice", "750ml stock or liquid", "1 onion (diced)", "1 garlic clove (minced)", "25g parmesan", "500g butternut squash (bite size chunks)", "bunch of sage", "1/2 glass white wine"],
 		"description": "easy, one pot",
 		"mealType": "main",
 		"appliance": "hob",
@@ -622,7 +622,7 @@ var varRecipes = [
     },{
 		"id": "spicedAppleCake",
 		"title": "Spiced Apple Cake",
-		"ingredients": ["280g plain flour", "1 tsp bicarb", "1 tsp cinnamon", "1/2 tsp ground allspice", "1/2 tsp nutmeg", "1/4 tsp ground cloves", "1/2 tsp salt", "112g butter", "200g sugar", "3 large eggs", "1/2 tsp vanilla", "255g apple sauce", "60g buttermilk/yoghurt  &milk", "60g chopped walnuts"],
+		"ingredients": ["280g plain flour", "1 tsp bicarb", "1 tsp cinnamon", "1/2 tsp ground allspice", "1/2 tsp nutmeg", "1/4 tsp ground cloves", "1/2 tsp salt", "112g butter", "200g sugar", "3 large eggs", "1/2 tsp vanilla", "255g apple sauce", "60g buttermilk/yoghurt & milk", "60g chopped walnuts"],
 		"description": "",
 		"mealType": "dessert",
 		"appliance": "oven",
@@ -704,7 +704,7 @@ var varRecipes = [
 		"mealType": "dip, sauce",
 		"appliance": "grill",
 		"diet": "vegetarian, pescatarian",
-		"origin": "Asia",
+		"origin": "Asian",
 		"utensils": "Bowl",
 		"source": "https://www.bbcgoodfood.com/recipes/tamarind-squash-halloumi-skewers"
 	},{
@@ -721,7 +721,7 @@ var varRecipes = [
 	},{
         "id": "tandooriCod",
         "title": "Tandoori Cod",
-        "ingredients": ["2 skinless cod fillets","30 tikka masala curry paste"],
+        "ingredients": ["2 skinless cod fillets","30g tikka masala curry paste"],
         "description": "easy, fish",
         "mealType": "side, main",
         "appliance": "oven, air fry",
@@ -733,7 +733,7 @@ var varRecipes = [
 		"id": "tikkaMasalaSalmon",
 		"title": "Tikka Masala Salmon",
 		"ingredients": ["50g fat free Greek yoghurt", "4 salmon fillets", "1/2 tsp turmeric", "1 1/2 tsp garam masala", "1 1/2 tsp ground coriander", "1/2 tsp paprika", "1 tsp cumin", "1 tsp chilli powder", "1 onion (diced)", "1 yellow pepper (diced)", "100g courgette (grated)", "2 garlic cloves (minced)", "5cm ginger (grated)", "1 x 400g can of chopped tomato", "100g passata", "1 tbsp tomato puree", "50ml vegetable stock"],
-		"description": "fish,easy, one pot",
+		"description": "fish, easy, one pot",
 		"mealType": "main",
 		"appliance": "hob",
 		"diet": "pescatarian",
