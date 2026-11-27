@@ -21,10 +21,20 @@ header = `
 </div>`
 document.getElementById('headerBanner').innerHTML = header;
 
-function fnGotoSearch(){
-    var vSearchParam = event.target.elements.searchValue.value;
-    window.location.href = "searchResults.html?searchValue=" + vSearchParam;
-    event.preventDefault();
+// Called by the header search form: onsubmit="fnGotoSearch(event)".
+// pEvent is the form's submit event, passed in explicitly rather than relying on the
+// browser's old global "event" variable, which isn't guaranteed to exist.
+function fnGotoSearch(pEvent){
+    pEvent.preventDefault(); // stop the form's default submit, we navigate ourselves below
+
+    const vSearchParam = pEvent.target.elements.searchValue.value.trim();
+    if (vSearchParam === "") {
+        return;
+    }
+
+    // encodeURIComponent makes the text safe to put in a URL, e.g. "mac & cheese" becomes
+    // "mac%20%26%20cheese". Without it, the "&" would end the searchValue early.
+    window.location.href = "searchResults.html?searchValue=" + encodeURIComponent(vSearchParam);
 }
 
 // Sets up a recipe page: fills in the ingredients list, then wires up the Copy Ingredients button.

@@ -810,8 +810,41 @@ function fnSearch(vSearchParam) {
 			});
 		}, this); // Pass `this` to keep the correct context
 	});
-	
-    vResult = vRecipesIndex.search(vSearchParam);
+
+	const vResultsHeader = document.getElementById("resultsHeader");
+	const vResultList = document.getElementById("resultList");
+
+	// Nothing to search for (e.g. searchResults.html opened directly, or an empty search box).
+	const vQuery = (vSearchParam || "").trim();
+	if (vQuery === "") {
+		vResultsHeader.textContent = "Results";
+		vResultList.innerHTML = "<p>Type something in the search box to find a recipe.</p>";
+		return;
+	}
+
+	// Lunr treats some characters as search commands (e.g. "diet:vegetarian", "pasta~1", "rice^10").
+	// Typing them by accident (e.g. "pasta:") makes Lunr throw an error and the page would show nothing,
+	// so if the search fails, try again with those characters replaced by spaces.
+	let vResult;
+	try {
+		vResult = vRecipesIndex.search(vQuery);
+	} catch (err) {
+		try {
+			vResult = vRecipesIndex.search(vQuery.replace(/[:~^+\-*]/g, " "));
+		} catch (err2) {
+			vResult = [];
+		}
+	}
+
+	// textContent (not innerHTML) so the search text is always shown as plain text.
+	// The search text comes from the URL, which anyone can write, so putting it into innerHTML
+	// would let a crafted link run its own code on this site.
+	vResultsHeader.textContent = 'Results - "' + vQuery + '"';
+
+	if (vResult.length === 0) {
+		vResultList.innerHTML = "<p>No recipes found. Try a different word, like an ingredient or a cuisine.</p>";
+		return;
+	}
 
 	Handlebars.registerHelper('helperSortAlpha', function (pSortArray) {	
 		return pSortArray.sort().join(', ');
@@ -826,14 +859,14 @@ function fnSearch(vSearchParam) {
 		{{/each}}`);
 
 
-	varResult = vResult.map(function(item) {
+	const varResult = vResult.map(function(item) {
 		return varRecipes.find(function(vRecipe) {
 			return item.ref === vRecipe.id;
 		});
 	});
 
-	document.getElementById("resultList").innerHTML = vSearchResultsTemplate(varResult);
-	document.getElementById("resultsHeader").innerHTML = 'Results - "' + vSearchParam + '"';
+	// innerHTML is safe here: Handlebars' {{ }} escapes the recipe values before inserting them.
+	vResultList.innerHTML = vSearchResultsTemplate(varResult);
 }
 
 // Returns the ingredients for the recipe page currently open.
