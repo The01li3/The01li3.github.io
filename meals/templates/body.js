@@ -10,10 +10,8 @@ header = `
             </div>
             <div id="search-div" class="col my-auto">
                 <form class="input-group" onsubmit="fnGotoSearch(event)">
-                    <input type="search" id="site-search" name="searchValue" class="form-control form-control-sm" list = "search-results" autocomplete="off" placeholder="Search"/>
-                    <button type="submit" class="btn btn-outline-search"><i class="bi bi-search"></i></button>     
-                    <datalist id="search-results">
-                    </datalist>      
+                    <input type="search" id="site-search" name="searchValue" class="form-control form-control-sm" autocomplete="off" placeholder="Search"/>
+                    <button type="submit" class="btn btn-outline-search"><i class="bi bi-search"></i></button>
                 </form>
             </div> 
         </div>
