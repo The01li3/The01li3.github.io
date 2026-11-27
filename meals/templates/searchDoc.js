@@ -248,7 +248,7 @@ var varRecipes = [
 	},{
 		"id": "currywurst",
 		"title": "Currywurst",
-		"ingredients": ["18-24 sausages (3-4 per serving)","200g carrots (chopped)","150g onion (diced)","2 x 400g can of tinned tomatoes","4 garlic cloves (minced)", "2 dry stock cubes", "4 tbsp curry powder", "1 tbsp garlic granules", "2 tbsp tomato puree", "1 tbsp garam masala", "1 tbsp onion granules", "2 tbsp Worcestershire sauce", "400ml water", "~Optional Sides: Chips | Broccoli"],
+		"ingredients": ["18-24 sausages (3-4 per serving)","200g carrots (chopped)","150g onion (diced)","2 x 400g can of tinned tomatoes","4 garlic cloves (minced)", "2 dry stock cubes", "4 tbsp curry powder", "1 tbsp garlic granules", "2 tbsp tomato puree", "1 tbsp garam masala", "1 tbsp onion granules", "2 tbsp Worcestershire sauce", "4 tbsp balsamic vinegar", "400ml water", "~Optional Sides: Chips | Broccoli"],
 		"description": "easy",
 		"mealType": "sauce, main",
 		"appliance": "hob, air fry",
@@ -369,7 +369,7 @@ var varRecipes = [
 	},{
         "id": "lentilCoconutCurry",
         "title": "Lentil Coconut Curry",
-        "ingredients": ["1 onion (diced)","2 garlic cloves (minced)","1 red chilli","1 carrot (chopped)","10g of ginger (chopped)","1.5 tbsp tikka masala paste","1 x 400g can of cooked green lentils","220ml light coconut milk","200g frozen peas"],
+        "ingredients": ["1 onion (diced)","2 garlic cloves (minced)","1 red chilli","1 carrot (chopped)","10g of ginger (chopped)","1.5 tbsp tikka masala paste","1 x 400g can of cooked green lentils","220ml light coconut milk","50-75ml water","200g frozen peas"],
         "description": "easy, one pot",
         "mealType": "side, main",
         "appliance": "hob",
@@ -446,7 +446,7 @@ var varRecipes = [
 	},{
 		"id": "pecanTassies",
 		"title": "Pecan Tassies",
-		"ingredients": ["130g butter", "100g soft cheese", "140g plain flour", "175g light brown sugar", "1 egg", "1 tsp vanilla", "115g pecans (chopped)"],
+		"ingredients": ["140g butter", "100g soft cheese", "140g plain flour", "175g light brown sugar", "1 egg", "1 tsp vanilla", "115g pecans (chopped)"],
 		"description": "",
 		"mealType": "dessert",
 		"appliance": "oven",
@@ -468,7 +468,7 @@ var varRecipes = [
 	},{
 		"id": "pineappleFriedRice",
 		"title": "Pineapple Fried Rice",
-		"ingredients": ["2 eggs", "2 garlic cloves (crushed)", "4 spring onions (chopped)", "300g~ cooked rice", "100g frozen peas", "1 tsp sesame oil", "1tbsp light soy sauce", "200g~ pineapple (large chunks)","150g bean sprouts"],
+		"ingredients": ["2 eggs", "2 garlic cloves (crushed)", "4 spring onions (chopped)", "300g~ cooked rice", "100g frozen peas", "1 tsp sesame oil", "1tbsp light soy sauce", "200g~ pineapple (large chunks)","~Optional Extras: 150g Bean Sprouts"],
 		"description": "easy, one pot",
 		"mealType": "side, main",
 		"appliance": "hob",
@@ -479,7 +479,7 @@ var varRecipes = [
 	},{
         "id": "pumpkinAndSpinachLasagne",
         "title": "Pumpkin and Spinach Lasagne",
-        "ingredients": ["750g pumpkin/butternut squash (chunks)","1 large bunch of spinach (wilted and chopped)","250g low-fat cottage cheese","7 lasagne sheets","400ml passata","1 tbsp dried basil","1 tbsp dried oregano","60g light cheddar cheese","60g light mozzarella"],
+        "ingredients": ["750g pumpkin/butternut squash (chunks)","115g frozen spinach","250g low-fat cottage cheese","7 lasagne sheets","400ml passata","1 tbsp dried basil","1 tbsp dried oregano","60g light cheddar cheese","60g light mozzarella"],
         "description": "easy",
         "mealType": "main",
         "appliance": "hob, oven",
@@ -633,7 +633,7 @@ var varRecipes = [
 	},{
 		"id": "spinachRicottaCannelloni",
 		"title": "Spinach & Ricotta Cannelloni",
-		"ingredients": ["300g spinach", "180g ricotta", "15g parmesan", "8 cannelloni tubes", "500g passata", "1/2 tsp garlic granules", "1/2 tsp dried Italian herbs", "70g mozzarella", "20g cheddar"],
+		"ingredients": ["300g frozen spinach", "180g ricotta", "15g parmesan", "8 cannelloni tubes", "500g passata", "1/2 tsp garlic granules", "1/2 tsp dried Italian herbs", "70g mozzarella", "20g cheddar"],
 		"description": "",
 		"mealType": "main",
 		"appliance": "oven",
