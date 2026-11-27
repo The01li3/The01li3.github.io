@@ -103,7 +103,7 @@ b{
     font-size: 10pt;
 }
 a:link, a:visited{
-    color:var(--font-primary);
+    color:var(--text-primary);
     text-decoration: none;
 }
 a:hover{
