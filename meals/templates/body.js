@@ -27,22 +27,16 @@ function fnGotoSearch(){
     event.preventDefault();
 }
 
-function widget_addLoadEvent(pFunction)
-{
-    var vfnOldOnLoad = window.onload;
-    if (typeof window.onload != 'function')
-    {
-        window.onload = pFunction;
-    }
-    else
-    {
-        window.onload = function()
-        {
-            vfnOldOnLoad();
-            pFunction();
-        }
-    }
-};
+// Sets up a recipe page: fills in the ingredients list, then wires up the Copy Ingredients button.
+// Call it from a <script> at the bottom of the page, after searchDoc.js has loaded,
+// so the #ingredients div and the recipe data both exist.
+// The order inside matters: the copy button is created by fnPopulateIngredients,
+// so the click handler can only be attached after that has run.
+function fnSetupRecipePage() {
+    const arrIngredients = fnFindIngredients();
+    fnPopulateIngredients("ingredients", arrIngredients);
+    document.getElementById("copyIngredientsBtn").addEventListener("click", copyIngredients);
+}
 
 function fnPopulateIngredients(pDivId,pArrIngredients){
 
