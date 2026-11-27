@@ -28,8 +28,6 @@ function fnGotoSearch(){
 }
 
 // Sets up a recipe page: fills in the ingredients list, then wires up the Copy Ingredients button.
-// Call it from a <script> at the bottom of the page, after searchDoc.js has loaded,
-// so the #ingredients div and the recipe data both exist.
 // The order inside matters: the copy button is created by fnPopulateIngredients,
 // so the click handler can only be attached after that has run.
 function fnSetupRecipePage() {
@@ -37,6 +35,17 @@ function fnSetupRecipePage() {
     fnPopulateIngredients("ingredients", arrIngredients);
     document.getElementById("copyIngredientsBtn").addEventListener("click", copyIngredients);
 }
+
+// Runs the recipe setup automatically once the page's HTML and scripts have all loaded,
+// so recipe pages don't need their own <script> to call it.
+// DOMContentLoaded waits for searchDoc.js too, even though this file loads before it.
+// body.js is also used on the home and search pages, which have no ingredients list,
+// so it only runs when the page has a #ingredients div.
+document.addEventListener("DOMContentLoaded", function () {
+    if (document.getElementById("ingredients")) {
+        fnSetupRecipePage();
+    }
+});
 
 function fnPopulateIngredients(pDivId,pArrIngredients){
 
