@@ -1,6 +1,6 @@
 ---
 # TEMPLATE FOR A NEW RECIPE
-# Copy this file into _recipes/ and rename it, e.g. _recipes/chickpeaCurry.md
+# Copy this file into meals/_recipes/ and rename it, e.g. meals/_recipes/chickpeaCurry.md
 # The file name becomes the page address: /meals/chickpeaCurry.html
 # (this _templates folder is ignored by Jekyll, so this file never appears on the site)
 #

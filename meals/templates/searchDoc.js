@@ -1,5 +1,5 @@
 // Search and ingredient-lookup code for the recipe pages.
-// The recipe data itself (varRecipes) is in recipeData.js, which Jekyll builds from the files in _recipes/.
+// The recipe data itself (varRecipes) is in recipeData.js, which Jekyll builds from the files in meals/_recipes/.
 // recipeData.js must be loaded before this file is used.
 
 function fnSearch(vSearchParam) {
@@ -97,7 +97,7 @@ function fnSearch(vSearchParam) {
 
 // Returns the ingredients for the recipe page currently open.
 // Pages built by Jekyll say which recipe they are with data-recipe-id on the #ingredients div
-// (taken from the recipe's file name in _recipes/), so the page address doesn't matter.
+// (taken from the recipe's file name in meals/_recipes/), so the page address doesn't matter.
 // Older hand-written pages don't have it, so fall back to the page's file name,
 // e.g. /meals/chanaMasala.html -> "chanaMasala". location.pathname is used (not location.href)
 // because it never includes ?query or #hash parts, and ".html" is only removed if it's there.

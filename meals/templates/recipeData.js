@@ -1,8 +1,8 @@
 ---
 ---
 // The empty --- block above tells Jekyll to process this file (it's removed from the published version).
-// Jekyll builds the varRecipes list below from every file in _recipes/, so it's never edited by hand:
-// to change a recipe's ingredients or tags, edit its file in _recipes/ instead.
+// Jekyll builds the varRecipes list below from every file in meals/_recipes/, so it's never edited by hand:
+// to change a recipe's ingredients or tags, edit its file in meals/_recipes/ instead.
 var varRecipes = [
 {%- for recipe in site.recipes %}
 	{
