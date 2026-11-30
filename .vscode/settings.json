@@ -6,5 +6,10 @@
         "ingre",
         "prepping",
         "wizz"
-    ]
+    ],
+    // recipeData.js is a Jekyll template ({% %} and {{ }} tags), only valid JavaScript after
+    // GitHub builds the site, so show it as plain text to stop false syntax errors.
+    "files.associations": {
+        "**/meals/templates/recipeData.js": "plaintext"
+    }
 }
