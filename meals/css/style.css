@@ -94,7 +94,8 @@ h3{
     font-size: 12pt;
     font-weight:bold;
 }
-b{
+/* strong is what Markdown's **bold** produces in the Jekyll recipe pages, so it gets the same style as b */
+b, strong{
     font-family:var(--font-primary);
     font-weight: 1000; 
 }

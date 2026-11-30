@@ -1,0 +1,17 @@
+# Jekyll settings for the site. GitHub Pages reads this file when it builds the site.
+# Only files with a --- block at the top (and folders starting with _) are processed by Jekyll;
+# every other file (IceCream, learningJS, bethTimer, etc.) is published exactly as it is.
+
+collections:
+  # Each file in _recipes/ becomes a recipe page at /meals/<file name>.html
+  # e.g. _recipes/chanaMasala.md -> /meals/chanaMasala.html
+  recipes:
+    output: true
+    permalink: /meals/:title.html
+
+defaults:
+  # Every recipe uses the recipe layout unless its file says otherwise (e.g. layout: notes)
+  - scope:
+      type: recipes
+    values:
+      layout: recipe

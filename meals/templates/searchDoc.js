@@ -870,12 +870,16 @@ function fnSearch(vSearchParam) {
 }
 
 // Returns the ingredients for the recipe page currently open.
-// The recipe id is the page's file name, e.g. /meals/chanaMasala.html -> "chanaMasala".
-// location.pathname is used (not location.href) because it never includes ?query or #hash parts,
-// and the ".html" is only removed if it's actually there, so /meals/chanaMasala also works.
-// The pPageId argument the pages pass in is no longer needed and is ignored.
+// Pages built by Jekyll say which recipe they are with data-recipe-id on the #ingredients div
+// (taken from the recipe's file name in _recipes/), so the page address doesn't matter.
+// Older hand-written pages don't have it, so fall back to the page's file name,
+// e.g. /meals/chanaMasala.html -> "chanaMasala". location.pathname is used (not location.href)
+// because it never includes ?query or #hash parts, and ".html" is only removed if it's there.
+// The pPageId argument is no longer needed and is ignored.
 function fnFindIngredients(pPageId){
-	const vPageId = location.pathname.split("/").pop().replace(/\.html$/, "");
+	const vIngredientsDiv = document.getElementById("ingredients");
+	const vPageId = (vIngredientsDiv && vIngredientsDiv.dataset.recipeId)
+		|| location.pathname.split("/").pop().replace(/\.html$/, "");
 
 	const vRecipe = varRecipes.find(function(r) {
 		return r.id === vPageId;

@@ -1,0 +1,38 @@
+{% comment %}
+	Recipe page layout. Jekyll builds every file in _recipes/ into a page using this layout.
+	page.title is the title from the recipe file's --- block.
+	content is everything written below the --- block (steps, notes, headings).
+	Pages are published in /meals/, so the relative paths below (templates/, css/) work as before.
+	This is a Jekyll comment, so it's removed completely from the finished page.
+{% endcomment %}<!DOCTYPE html>
+<html>
+	<head>
+		<script src="templates/meta.js"></script>
+		<title>{{ page.title }}</title>
+	</head>
+	<body class = "bodyClass">
+		<div id="headerBanner" class="row g-0 justify-content-center">
+			<script src="templates/body.js"></script>
+		</div>
+		<div id="titleBanner" class="row g-0 justify-content-center">
+			<div class="col col-8 no-wrap">
+				<h1>{{ page.title }}</h1>
+			</div>
+		</div>
+		<div id="bodyDiv" class="row g-0 justify-content-center">
+			<div class="col col-8">
+				<h2>Ingredients</h2>
+				<!-- data-recipe-id is the recipe file's name, e.g. bourguignonPie, used to look up its ingredients -->
+				<div id="ingredients" data-recipe-id="{{ page.path | split: '/' | last | remove: '.md' }}">
+				</div>
+				<h2>Instructions</h2>
+				<div class="recipe-steps">
+{{ content }}
+				</div>
+			</div>
+		</div>
+		<div id="footer"></div>
+		<script src="templates/footer.js"></script>
+		<script src="templates/searchDoc.js"></script>
+	</body>
+</html>
