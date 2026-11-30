@@ -1,8 +1,27 @@
 ---
-title: Bourguignon Pie
-# TEMPORARY: published at a test address so it can be compared with the current page.
-# Remove this line when the old meals/bourguignonPie.html is deleted.
-permalink: /meals/bourguignonPie-jekyll.html
+title: "Bourguignon Pie"
+ingredients:
+  - "6 portobello mushrooms (chopped)"
+  - "300g chestnut mushrooms (1/4'd)"
+  - "500g mince"
+  - "500ml red wine"
+  - "3 large shallots (diced)"
+  - "3 medium carrots (sliced)"
+  - "3 garlic cloves (minced)"
+  - "1 tbsp fresh thyme (minced)"
+  - "2 bay leaves"
+  - "2 tbsp tomato paste"
+  - "250ml vegetable stock"
+  - "2 tbsp cornflour"
+  - "1 tbsp soy sauce"
+  - "1 sheet of puff pastry"
+description: ""
+mealType: "main"
+appliance: "hob, oven"
+diet: "vegetarian, pescatarian"
+origin: "French"
+utensils: "Cast Iron, Frying Pan, Oven Dish"
+source: "https://thefirstmess.com/2021/11/17/vegan-mushroom-bourguignon-pot-pie/"
 ---
 
 ### Notes:
