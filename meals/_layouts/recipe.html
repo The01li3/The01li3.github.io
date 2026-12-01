@@ -25,6 +25,8 @@
 				<!-- data-recipe-id is the recipe file's name, e.g. bourguignonPie, used to look up its ingredients -->
 				<div id="ingredients" data-recipe-id="{{ page.path | split: '/' | last | remove: '.md' }}">
 				</div>
+				<!-- hidden until body.js has filled in the ingredients, so recipes with none (placeholders) don't show it -->
+				<button type="button" class="btn btn-outline-copy" id="copyIngredientsBtn" hidden>Copy Ingredients</button>
 				<h2>Instructions</h2>
 				<div class="recipe-steps">
 {{ content }}

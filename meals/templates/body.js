@@ -3,7 +3,7 @@ header = `
     <div class="container">
         <div class="row flex-nowrap justify-content-start">
             <div id="logo" onclick="location.href='mealIdeasHome.html';" class="col g-0 col-1">
-                <p class="text-center">T</p>        
+                <p class="text-center">T</p>
             </div>
             <div id="headwrap" class="col d-none d-xxl-block col-8">
                 <p>The01li3's Recipes</p>
@@ -13,7 +13,7 @@ header = `
                     <input type="search" id="site-search" name="searchValue" class="form-control form-control-sm" autocomplete="off" placeholder="Search"/>
                     <button type="submit" class="btn btn-outline-search"><i class="bi bi-search"></i></button>
                 </form>
-            </div> 
+            </div>
         </div>
     </div>
 </div>`
@@ -35,13 +35,18 @@ function fnGotoSearch(pEvent){
     window.location.href = "searchResults.html?searchValue=" + encodeURIComponent(vSearchParam);
 }
 
-// Sets up a recipe page: fills in the ingredients list, then wires up the Copy Ingredients button.
-// The order inside matters: the copy button is created by fnPopulateIngredients,
-// so the click handler can only be attached after that has run.
+// Sets up a recipe page: fills in the ingredients list, then shows and wires up the Copy Ingredients button.
+// The button is part of the recipe layout (meals/_layouts/recipe.html) and starts hidden,
+// so it only appears when there is something to copy.
 function fnSetupRecipePage() {
     const arrIngredients = fnFindIngredients();
     fnPopulateIngredients("ingredients", arrIngredients);
-    document.getElementById("copyIngredientsBtn").addEventListener("click", copyIngredients);
+
+    if (arrIngredients.length > 0) {
+        const vCopyBtn = document.getElementById("copyIngredientsBtn");
+        vCopyBtn.hidden = false;
+        vCopyBtn.addEventListener("click", fnCopyIngredients);
+    }
 }
 
 // Runs the recipe setup automatically once the page's HTML and scripts have all loaded,
@@ -55,42 +60,56 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
-function fnPopulateIngredients(pDivId,pArrIngredients){
+// Compiled once when the file loads, not every time it's used.
+// @index counts from 0, which is fine: the ids only need to be different from each other
+// so that clicking a label toggles its own switch.
+// {{{this}}} (three brackets) lets an ingredient contain a link, e.g. Sushi Basics in Spam Musubi.
+const vIngredientListTemplate = Handlebars.compile(`{{#each this}}
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="ingre{{@index}}">
+            <label class="form-check-label" for="ingre{{@index}}">{{{this}}}</label>
+        </div>
+    {{/each}}`);
 
-    Handlebars.registerHelper("inc", function(value, options) {
-        return parseInt(value) + 1;
-    });
-
-    var vIngList = Handlebars.compile(`{{#each pArrIngredients}}
-            <div class="form-check form-switch">
-                <input class="form-check-input " type="checkbox" role="switch" value="" id="ingre{{inc @index}}">
-                <label class="form-check-label" for="ingre{{inc @index}}">{{{this}}}</label>
-            </div>
-        {{/each}}`);
-
-    const data = { pArrIngredients: pArrIngredients };
-
-    document.getElementById(pDivId).innerHTML = vIngList(data);
-    document.getElementById(pDivId).outerHTML += '<button class="btn btn-outline-copy" id="copyIngredientsBtn">Copy Ingredients</button>'
+function fnPopulateIngredients(pDivId, pArrIngredients) {
+    document.getElementById(pDivId).innerHTML = vIngredientListTemplate(pArrIngredients);
 }
 
-function copyIngredients() {
-      var ingredientsDiv = document.getElementById("ingredients");
-      if (!ingredientsDiv) {
-        alert("Ingredients section not found.");
-        return;
-      }
+// Copies the ingredients that are NOT switched on, one per line, ready to paste as a shopping list.
+// Switching an ingredient on means "got it", so it's left out.
+// textContent is used for the text, so a link in an ingredient copies as just its words.
+function fnCopyIngredients() {
+    const vCopyBtn = document.getElementById("copyIngredientsBtn");
+    const arrUnticked = [];
 
-      var textToCopy = ingredientsDiv.innerText.trim();
-      if (!textToCopy) {
-        alert("No ingredients to copy.");
-        return;
-      }
+    document.querySelectorAll("#ingredients .form-check").forEach(function (vRow) {
+        if (!vRow.querySelector("input").checked) {
+            arrUnticked.push(vRow.querySelector("label").textContent.trim());
+        }
+    });
 
-      navigator.clipboard.writeText(textToCopy).then(function () {
-        alert("Ingredients copied to clipboard!");
-      }).catch(function (err) {
-        console.error("Clipboard API failed:", err);
-        alert("Could not copy ingredients.");
-      });
+    if (arrUnticked.length === 0) {
+        fnShowButtonMessage(vCopyBtn, "Nothing left to copy");
+        return;
     }
+
+    navigator.clipboard.writeText(arrUnticked.join("\n")).then(function () {
+        fnShowButtonMessage(vCopyBtn, "Copied " + arrUnticked.length + "!");
+    }).catch(function (err) {
+        console.error("Clipboard API failed:", err);
+        fnShowButtonMessage(vCopyBtn, "Couldn't copy");
+    });
+}
+
+// Briefly changes a button's text (e.g. "Copied 5!") then puts it back,
+// instead of an alert() pop-up that has to be closed before you can carry on.
+function fnShowButtonMessage(pButton, pMessage) {
+    if (!pButton.dataset.originalText) {
+        pButton.dataset.originalText = pButton.textContent;
+    }
+    pButton.textContent = pMessage;
+    clearTimeout(pButton.messageTimer);
+    pButton.messageTimer = setTimeout(function () {
+        pButton.textContent = pButton.dataset.originalText;
+    }, 2000);
+}
